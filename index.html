@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kora — Autonomous Treasury &amp; Invoice Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle interactive 24px lattice highlight (separate from mascot) -->
+  <div id="lattice-highlight" class="lattice-cell" aria-hidden="true"></div>
+
+  <!-- Fixed Navigation -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary navigation">
+      <a href="#hero" class="brand-link" aria-label="Kora home">
+        <span class="brand-mark" id="header-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <rect x="4" y="4" width="24" height="5" rx="2.5" fill="var(--c-cap)" />
+            <polygon points="5,12 21,12 27,16 21,20 5,20" fill="var(--c-primary)" />
+            <rect x="4" y="23" width="24" height="5" rx="2.5" fill="var(--c-cap)" />
+          </svg>
+        </span>
+        <span class="brand-name">Kora</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#capture">Capture</a></li>
+        <li><a href="#ledger">Ledger</a></li>
+        <li><a href="#cashflow">Cashflow</a></li>
+        <li><a href="#forecast">Forecast</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#closing" class="btn btn-outline btn-sm">Sign in</a>
+        <a href="#closing" class="btn btn-primary btn-sm cta-primary">Get started &rarr;</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="hero" class="section hero-section" data-section="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-dot"></span>
+            <span class="mono">TREASURY ENGINE v2.4</span>
+          </div>
+          <h1 class="display-title">
+            Close your books.<br />
+            <span class="accent-text">Before coffee cools.</span>
+          </h1>
+          <p class="lead">
+            Kora reads incoming invoices, reconciles bank feeds, flags duplicate
+            charges, and prepares clean month-end ledgers—while you stay in control.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#closing" class="btn btn-primary cta-primary" data-cta="hero">
+              Start free trial &rarr;
+            </a>
+            <a href="#capture" class="btn btn-outline">Watch workflow</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Avg close time</dt>
+              <dd class="tabular">14 min</dd>
+            </div>
+            <div>
+              <dt>Auto-match rate</dt>
+              <dd class="tabular">98.4%</dd>
+            </div>
+            <div>
+              <dt>Duplicate catch</dt>
+              <dd class="tabular">$0 leaked</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Hero Stage where Pip acts out Read -> Pen -> Fill -> Tick -->
+        <aside class="hero-stage" aria-label="Live automation preview">
+          <div class="stage-bar">
+            <span class="stage-anchor" id="hero-birth-mark" title="Pip home">
+              <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true">
+                <rect x="4" y="4" width="24" height="5" rx="2.5" fill="var(--c-cap)" opacity="0.22" />
+                <polygon points="5,12 21,12 27,16 21,20 5,20" fill="var(--c-primary)" opacity="0.22" />
+                <rect x="4" y="23" width="24" height="5" rx="2.5" fill="var(--c-cap)" opacity="0.22" />
+              </svg>
+            </span>
+            <span class="mono stage-status" id="hero-stage-label">IDLE &bull; SCANNING</span>
+            <span class="stage-pill mono tabular" id="hero-score">62 &rarr; 98</span>
+          </div>
+
+          <div class="stage-step-row">
+            <span class="stage-step" id="hero-step-read">01 Read</span>
+            <span class="stage-step" id="hero-step-tag">02 Tag</span>
+            <span class="stage-step" id="hero-step-fill">03 Settle</span>
+          </div>
+
+          <div class="stage-card" id="hero-card-inbox">
+            <div class="card-head">
+              <strong>INV-4092 &bull; Northstar Cloud</strong>
+              <span class="mono tabular amount">$4,280.00</span>
+            </div>
+            <p class="card-sub">Compute cluster &bull; Net 15 &bull; USD Wire</p>
+            <div class="line-highlight" id="hero-line-1"></div>
+            <div class="line-highlight short" id="hero-line-2"></div>
+          </div>
+
+          <div class="stage-form">
+            <div class="form-row" id="hero-field-vendor">
+              <span class="form-label">Vendor</span>
+              <span class="form-val mono" data-fill="Northstar Cloud Inc.">—</span>
+            </div>
+            <div class="form-row" id="hero-field-cat">
+              <span class="form-label">Category</span>
+              <span class="form-val mono" data-fill="6120 &bull; Cloud Infra">—</span>
+            </div>
+            <div class="form-row" id="hero-field-tax">
+              <span class="form-label">Tax code</span>
+              <span class="form-val mono" data-fill="EXEMPT-B2B">—</span>
+            </div>
+            <div class="form-row" id="hero-field-status">
+              <span class="form-label">Status</span>
+              <span class="form-val mono status-ok" data-fill="Verified &amp; Ready">—</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. CAPTURE & DUPLICATE GUARD -->
+    <section id="capture" class="section" data-section="capture">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">01 / CAPTURE &amp; GUARD</span>
+          <h2>Every receipt scanned. Duplicates stopped cold.</h2>
+          <p>
+            Forward PDFs or connect Stripe, Wise, and Mercury. Pip inspects every line,
+            flags anomalies before approval, and clears verified payouts in one pass.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel capture-panel" id="capture-board">
+            <div class="panel-header">
+              <span class="mono">LIVE FEED &bull; 3 ITEMS</span>
+              <span class="badge badge-ok mono">AUTO-GUARD ON</span>
+            </div>
+
+            <article class="feed-row" id="cap-row-1">
+              <div>
+                <strong>Figma Organization</strong>
+                <span class="meta mono">Seat renewal &bull; Oct 14</span>
+              </div>
+              <span class="mono tabular">$900.00</span>
+            </article>
+
+            <article class="feed-row feed-alert" id="cap-row-2">
+              <div>
+                <strong>Linear App (Duplicate!)</strong>
+                <span class="meta mono">Matches INV-4078 within 48h</span>
+              </div>
+              <span class="mono tabular alert-text">$320.00</span>
+            </article>
+
+            <article class="feed-row" id="cap-row-3">
+              <div>
+                <strong>Vercel Enterprise</strong>
+                <span class="meta mono">Bandwidth tier &bull; Oct 15</span>
+              </div>
+              <span class="mono tabular">$1,450.00</span>
+            </article>
+
+            <div class="panel-footer">
+              <span class="mono">Clean batch total</span>
+              <strong class="mono tabular">$2,350.00</strong>
+            </div>
+          </div>
+
+          <div class="copy-stack">
+            <article class="detail-item">
+              <h3>Instant OCR + line-item matching</h3>
+              <p>Extracts vendor tax IDs, PO numbers, and currency conversions directly from messy PDFs or forwarded receipts.</p>
+            </article>
+            <article class="detail-item">
+              <h3>Zero-miss duplicate protection</h3>
+              <p>Compares fuzzy vendor names, amounts, and invoice dates across cards and wires before money leaves your account.</p>
+            </article>
+            <div class="cta-inline">
+              <a href="#closing" class="btn btn-primary cta-primary" id="capture-cta">Connect bank feed &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEDGER BUILDER -->
+    <section id="ledger" class="section section-alt" data-section="ledger">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">02 / LIVE LEDGER</span>
+          <h2>Journal entries write themselves.</h2>
+          <p>
+            No more spreadsheet copy-paste. Every approved document maps cleanly into
+            your chart of accounts and stays audit-ready year round.
+          </p>
+        </div>
+
+        <div class="ledger-sheet" id="ledger-doc">
+          <div class="ledger-top">
+            <div>
+              <span class="mono meta">DOCUMENT</span>
+              <h3>Q4_Studio_Closing.pdf</h3>
+            </div>
+            <span class="badge mono" id="ledger-state">DRAFT &rarr; BALANCED</span>
+          </div>
+
+          <div class="ledger-table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Description</th>
+                  <th class="num">Debit</th>
+                  <th class="num">Credit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="ledger-row-1">
+                  <td class="mono">6120</td>
+                  <td>Cloud Infrastructure</td>
+                  <td class="num tabular mono">$4,280.00</td>
+                  <td class="num tabular mono">—</td>
+                </tr>
+                <tr id="ledger-row-2">
+                  <td class="mono">6210</td>
+                  <td>Design &amp; Dev Seats</td>
+                  <td class="num tabular mono">$2,350.00</td>
+                  <td class="num tabular mono">—</td>
+                </tr>
+                <tr id="ledger-row-3">
+                  <td class="mono">1010</td>
+                  <td>Operating Checking</td>
+                  <td class="num tabular mono">—</td>
+                  <td class="num tabular mono">$6,630.00</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" class="mono">Trial Balance Check</td>
+                  <td class="num tabular mono">$6,630.00</td>
+                  <td class="num tabular mono">$6,630.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CASHFLOW ANALYTICS -->
+    <section id="cashflow" class="section" data-section="cashflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">03 / CASHFLOW &amp; BURN</span>
+          <h2>See where every dollar moves.</h2>
+          <p>
+            Pip morphs into live equalizer bars right beside your monthly net cashflow
+            so you spot burn spikes before month-end.
+          </p>
+        </div>
+
+        <div class="chart-card" id="cashflow-card">
+          <div class="chart-header">
+            <div>
+              <span class="mono meta">NET OPERATING CASHFLOW</span>
+              <div class="big-stat tabular">+$48,920 <span class="stat-delta">+18.4% MoM</span></div>
+            </div>
+            <div class="chart-legend mono">
+              <span><i class="dot dot-in"></i>Inflow</span>
+              <span><i class="dot dot-out"></i>Outflow</span>
+            </div>
+          </div>
+
+          <div class="bar-chart" id="cashflow-bars" aria-label="Monthly cashflow bars">
+            <div class="bar-col" id="cf-bar-1">
+              <div class="bar-fill" style="--h: 48%"></div>
+              <span class="mono">May</span>
+            </div>
+            <div class="bar-col" id="cf-bar-2">
+              <div class="bar-fill" style="--h: 64%"></div>
+              <span class="mono">Jun</span>
+            </div>
+            <div class="bar-col" id="cf-bar-3">
+              <div class="bar-fill" style="--h: 57%"></div>
+              <span class="mono">Jul</span>
+            </div>
+            <div class="bar-col" id="cf-bar-4">
+              <div class="bar-fill" style="--h: 78%"></div>
+              <span class="mono">Aug</span>
+            </div>
+            <div class="bar-col" id="cf-bar-5">
+              <div class="bar-fill" style="--h: 86%"></div>
+              <span class="mono">Sep</span>
+            </div>
+            <div class="bar-col is-peak" id="cf-bar-6">
+              <div class="bar-fill" style="--h: 96%"></div>
+              <span class="mono">Oct</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RUNWAY FORECAST -->
+    <section id="forecast" class="section section-alt" data-section="forecast">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">04 / RUNWAY SCENARIOS</span>
+          <h2>Test hiring &amp; pricing moves before signing.</h2>
+          <p>
+            Compare conservative, baseline, and growth plans side by side. Kora recalculates
+            runway months and cash trough instantly.
+          </p>
+        </div>
+
+        <div class="scenario-grid" id="forecast-grid">
+          <article class="scenario-card" id="sc-card-1">
+            <span class="mono meta">CONSERVATIVE</span>
+            <h3 class="tabular">18.2 mo</h3>
+            <p>Flat MRR, freeze new headcount, trim idle cloud seats.</p>
+          </article>
+          <article class="scenario-card is-recommended" id="sc-card-2">
+            <span class="mono meta accent-text">RECOMMENDED</span>
+            <h3 class="tabular">24.6 mo</h3>
+            <p>+12% quarterly growth with 2 senior product hires in Q2.</p>
+          </article>
+          <article class="scenario-card" id="sc-card-3">
+            <span class="mono meta">AGGRESSIVE</span>
+            <h3 class="tabular">15.9 mo</h3>
+            <p>Front-loaded paid acquisition and 5-person expansion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECURITY & PRIVACY -->
+    <section id="security" class="section" data-section="security">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">05 / SECURITY</span>
+          <h2>Bank-grade isolation. Delete anytime.</h2>
+          <p>
+            Your financial ledger belongs strictly to you. Read-only OAuth sync,
+            encrypted at rest, and one-click full export or purge.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <article class="sec-tile" id="security-shield-tile">
+            <span class="mono meta">COMPLIANCE</span>
+            <h3>SOC 2 Type II &amp; AES-256</h3>
+            <p>Zero training on customer ledgers. Every API token is scoped read-only until you explicitly approve a payout.</p>
+          </article>
+          <article class="sec-tile" id="security-tile-2">
+            <span class="mono meta">PORTABILITY</span>
+            <h3>One-click JSON / CSV exit</h3>
+            <p>Leave whenever you want with every normalized transaction, receipt PDF, and audit trail intact.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section section-alt" data-section="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro" id="faq-perch">
+          <span class="mono section-tag">06 / FAQ</span>
+          <h2>Straight answers.</h2>
+          <p>Everything founders and finance leads ask before switching from spreadsheets.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is the mascot animation built?</summary>
+            <p>Zero Rive, Lottie, Canvas, or WebGL. It is a single inline <code>&lt;svg&gt;</code> updated inside a <code>requestAnimationFrame</code> loop via a cached <code>data-r</code> attribute diff-patcher and rounded-polygon vertex morphing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it track the cursor or replace it?</summary>
+            <p>It leaves your native OS cursor intact. A passive <code>pointermove</code> listener computes the vector from the mascot’s eyes to the pointer with a 1.6s attention timeout, while a separate helper highlights the 24px background lattice cell.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does it perform different activities on every section?</summary>
+            <p>Each section declares a choreographed cue timeline with target DOM IDs. As you scroll up or down, the active section crosses the viewport trigger line and Pip hops smoothly onto cards, morphs shape (lens, pen, tick, bang, bars, page, shield), and depresses landed elements with a damped-cosine spring.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I interact with Pip directly?</summary>
+            <p>Yes! Click Pip directly to cycle through 5 reactions (<code>gasp</code>, <code>bonk</code>, <code>tip</code>, <code>bounce</code>, <code>charge</code>). Hover primary buttons to make it bounce, or use the Inspector toggle in the bottom-left corner to test every morph shape live.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING CTA -->
+    <section id="closing" class="section closing-section" data-section="closing">
+      <div class="container closing-inner">
+        <span class="mono section-tag">READY WHEN YOU ARE</span>
+        <h2 class="closing-title">
+          For once, let software<br />
+          <span class="accent-text">balance the books.</span>
+        </h2>
+        <p class="lead closing-sub">Pip is ready for day one.</p>
+        <div class="closing-actions">
+          <a href="#hero" class="btn btn-primary btn-lg cta-primary" id="closing-cta">
+            Hire Kora &rarr;
+          </a>
+          <a href="#capture" class="btn btn-outline btn-lg">Replay tour</a>
+        </div>
+        <p class="closing-note mono">Free 14-day trial &bull; No credit card required</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">KORA &bull; INTERACTIVE MASCOT ARCHITECTURE DEMO</span>
+      <span class="mono">Built with pure HTML / CSS / SVG / rAF</span>
+    </div>
+  </footer>
+
+  <!-- Full-page SVG Mascot Layer (sits above content, pointer-events: none except sprite) -->
+  <div id="pip-layer" class="pip-layer" aria-hidden="true">
+    <span class="pip-dust"></span>
+    <span class="pip-dust"></span>
+    <span class="pip-dust"></span>
+    <span class="pip-dust"></span>
+    <span class="pip-dust"></span>
+    <span class="pip-dust"></span>
+
+    <div id="pip-sprite" class="pip-sprite" title="Click Pip!">
+      <svg id="pip-svg" width="220" height="220" viewBox="0 0 200 200" overflow="visible">
+        <g data-r="root">
+          <g data-r="capFly">
+            <g data-r="cap">
+              <path data-r="capShape" fill="var(--c-cap)" />
+            </g>
+          </g>
+          <g data-r="body">
+            <path data-r="bodyShape" fill="var(--c-primary)" />
+            <g data-r="face">
+              <g data-r="eyes">
+                <circle data-r="whiteL" cx="76" cy="96" r="10.5" fill="#FFFFFF" />
+                <circle data-r="pupilL" cx="78" cy="96" r="5" fill="var(--c-cap)" />
+                <circle data-r="glintL" cx="80" cy="93.5" r="2" fill="#FFFFFF" />
+                <circle data-r="whiteR" cx="110" cy="96" r="10.5" fill="#FFFFFF" />
+                <circle data-r="pupilR" cx="112" cy="96" r="5" fill="var(--c-cap)" />
+                <circle data-r="glintR" cx="114" cy="93.5" r="2" fill="#FFFFFF" />
+                <path data-r="lidL" d="" fill="var(--c-primary)" />
+                <path data-r="lidR" d="" fill="var(--c-primary)" />
+              </g>
+              <g data-r="arcs" opacity="0">
+                <path d="M67 98 Q76 89 85 98" fill="none" stroke="var(--c-cap)" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M101 98 Q110 89 119 98" fill="none" stroke="var(--c-cap)" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+              <ellipse data-r="cheekL" cx="63" cy="110" rx="6.5" ry="3.6" fill="#93C5FD" opacity="0.55" />
+              <ellipse data-r="cheekR" cx="123" cy="110" rx="6.5" ry="3.6" fill="#93C5FD" opacity="0.55" />
+              <path data-r="mouth" d="M86 112 Q93 118 100 112" fill="none" stroke="var(--c-cap)" stroke-width="3" stroke-linecap="round" />
+              <path data-r="tongue" d="" fill="#FB7185" opacity="0" />
+            </g>
+          </g>
+          <g data-r="boardFly">
+            <path data-r="boardShape" fill="var(--c-cap)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="pip-words" class="pip-words" aria-hidden="true"></div>
+  </div>
+
+  <!-- Live Learning Inspector HUD (collapsible) -->
+  <aside class="inspector-hud" aria-label="Mascot live telemetry">
+    <button type="button" id="hud-toggle" class="hud-toggle mono" aria-expanded="false">
+      <span class="hud-dot"></span>
+      <span id="hud-mini">hero &bull; default</span>
+    </button>
+    <div id="hud-panel" class="hud-panel" hidden>
+      <div class="hud-row mono"><span>Section</span><strong id="hud-section">hero</strong></div>
+      <div class="hud-row mono"><span>Morph</span><strong id="hud-morph">default</strong></div>
+      <div class="hud-row mono"><span>Action</span><strong id="hud-action">read</strong></div>
+      <div class="hud-row mono"><span>Scroll vel</span><strong id="hud-vel" class="tabular">0.0</strong></div>
+      <div class="hud-row mono"><span>Cursor eye</span><strong id="hud-eye">auto</strong></div>
+      <div class="hud-morph-grid" aria-label="Preview morph shapes">
+        <button type="button" data-morph="auto" class="chip is-active">Auto</button>
+        <button type="button" data-morph="default" class="chip">Logo</button>
+        <button type="button" data-morph="lens" class="chip">Lens</button>
+        <button type="button" data-morph="pen" class="chip">Pen</button>
+        <button type="button" data-morph="tick" class="chip">Tick</button>
+        <button type="button" data-morph="bang" class="chip">Bang</button>
+        <button type="button" data-morph="bars" class="chip">Bars</button>
+        <button type="button" data-morph="page" class="chip">Page</button>
+        <button type="button" data-morph="shield" class="chip">Shield</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="mascot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
